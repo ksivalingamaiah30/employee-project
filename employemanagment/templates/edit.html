@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Employee</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f6fa;
+        }
+
+        .form-box {
+            background-color: white;
+            width: 380px;
+            margin: 80px auto;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 0 12px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+
+        input[readonly] {
+            background-color: aqua;
+            font-weight: bold;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 10px;
+            background-color: chartreuse;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #9acd32;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-box">
+    <h2>Employees</h2>
+
+    <form method="post" action="/update">
+        <label>Eid</label>
+        <input type="number" name="eid" value="{{ emp[0] }}" readonly>
+
+        <label>Name</label>
+        <input type="text" name="ename" value="{{ emp[1] }}">
+
+        <label>Department</label>
+        <input type="text" name="edept" value="{{ emp[2] }}">
+
+        <label>Salary</label>
+        <input type="number" name="esalary" value="{{ emp[3] }}">
+
+        <label>Phone</label>
+        <input type="number" name="ephone" value="{{ emp[4] }}">
+
+        <button type="submit">Update</button>
+    </form>
+</div>
+
+</body>
+</html>
